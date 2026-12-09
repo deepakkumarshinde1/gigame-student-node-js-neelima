@@ -1,18 +1,10 @@
 const express = require("express");
+const { welcome, makeLogin } = require("../controller/api.controller");
 const defaultRouter = express.Router();
 
-defaultRouter.get("/", (request, response) => {
-  response.json({
-    message: "Welcome",
-  });
-});
+defaultRouter.get("/", welcome);
 
-defaultRouter.post("/check-login", (request, response) => {
-  let data = request.body;
-  response.json({
-    message: "Login Successfully",
-    data,
-  });
-});
+defaultRouter.post("/check-login", makeLogin );
+
 
 module.exports = defaultRouter;
